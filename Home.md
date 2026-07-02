@@ -1,13 +1,5 @@
 Welcome to the SurugaSeikiHex wiki!
 
-```
-{
-  "firstName": "John",
-  "lastName": "Smith",
-  "age": 25
-}
-```
-
 ```mermaid
 flowchart TD
 

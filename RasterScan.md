@@ -63,4 +63,68 @@ The resulting TXT file therefore contains both the **raw profile data** and the 
 
 
 
-<!-- Prueba comentario -->
+## `create_heatmap()`
+
+**Objective:**
+Reconstruct a two-dimensional signal map from all the profiles acquired during the raster scan, generate an interactive heatmap, and determine the global maximum of `signal1` together with its corresponding X and Z coordinates.
+
+The function receives two inputs:
+
+* `scan_data`: a dictionary containing the processed profiles acquired during the raster scan. Each entry has the following structure:
+
+```python
+[
+    {
+        "x": ...,
+        "z_positions": ...,
+        "signal": ...
+    },
+    ...
+]
+```
+
+* `output_path`: the path where the generated heatmap will be saved.
+
+### Data reconstruction
+
+First, the function takes the Z positions from the first acquired profile and uses them as the common reference axis:
+
+```python
+z_common = scan_data[0]["z_positions"]
+```
+
+Since the Z positions may not be identical for every profile, each profile is interpolated onto this common Z-axis. This ensures that all profiles have the same number of samples and can be represented consistently in a two-dimensional matrix.
+
+For each profile, the function:
+
+1. Retrieves the corresponding X position.
+2. Retrieves the Z positions and measured signal.
+3. Interpolates the signal onto `z_common`.
+4. Adds the interpolated signal to the 2D signal matrix.
+
+The resulting matrix represents the measured signal as a function of the X and Z coordinates and is used to generate the heatmap.
+
+### Heatmap generation
+
+The reconstructed 2D signal matrix is used to generate an **interactive Plotly heatmap**, where:
+
+* The **X-axis** represents the raster scan position.
+* The **Z-axis** represents the profile position.
+* The **color scale** represents the measured `signal1`.
+
+The resulting heatmap provides a two-dimensional visualization of the measured optical signal across the scanned area and is saved to the location specified by `output_path`.
+
+### Global maximum detection
+
+In addition to generating the heatmap, the function determines the position of the maximum measured signal.
+
+For each profile, the function first identifies its **local maximum**. The local maximum is then compared with the maximum found in the previous profiles. By continuously retaining the highest value, the function ultimately determines the **global maximum** across the entire raster scan.
+
+The global maximum is stored together with its corresponding coordinates:
+
+* **Maximum signal:** maximum value of `signal1`.
+* **X coordinate:** X position of the profile where the maximum was found.
+* **Z coordinate:** Z position corresponding to the maximum signal within that profile.
+
+Therefore, `create_heatmap()` performs two main tasks: it **reconstructs and visualizes the complete raster scan as a two-dimensional signal map**, and it **identifies the position of the maximum output power** within the scanned region.
+

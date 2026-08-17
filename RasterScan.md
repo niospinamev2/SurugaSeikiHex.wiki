@@ -6,6 +6,15 @@ During the scan, the profiles acquired using the Suruga Seiki utilities can be s
 
 Once the scan is complete, the routine identifies the global maximum power measured within the scanned area and, if enabled, automatically moves the arm to the corresponding X and Z position.
 
+<figure> 
+    <center>
+        <img src="./Images/Routines/RasterScan/HowItWorks.png" style="width:100%">
+        <figcaption style="text-align: justify;">
+        <i> <b> Fig. 1. </b> Two-dimensional raster scan for optical coupling localization. Profiles are acquired along the profile axis while the stage is incrementally moved along the perpendicular scan axis. The acquired profiles are combined to reconstruct a two-dimensional heatmap, allowing the position of maximum optical coupling to be identified. </i> </figcaption>
+    </center>
+</figure>
+
+
 ## `clean_profile_data()`
 
 **Objective:**

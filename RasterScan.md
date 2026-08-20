@@ -15,6 +15,15 @@ Once the scan is complete, the routine identifies the global maximum power measu
 </figure>
 
 
+<figure> 
+    <center>
+        <img src="./Images/Routines/RasterScan/BasicFlowchart.png" style="width:100%">
+        <figcaption style="text-align: justify;">
+        <i> <b> Fig. 2. </b> *Flowchart of the RasterScan routine.* The process begins with the configuration of the raster scan and profile parameters, followed by the initialization of the Suruga Seiki platform. For each position along the scan axis, the profile and scan-axis positions are obtained, and the acquired data are retrieved, stored, and processed using `clean_profile_data()` and `save_profile_txt()`. The process is repeated until all positions along the scan axis have been completed. Finally, the processed profiles are passed to `create_heatmap()` to reconstruct the two-dimensional power map and locate the maximum signal, after which the system can move to the corresponding target positions. </i> </figcaption>
+    </center>
+</figure>
+
+
 ## `clean_profile_data()`
 
 **Objective:**

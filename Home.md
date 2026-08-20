@@ -13,3 +13,5 @@ The core implementation resides in the `pic_upv.suruga` package, while the `test
     * [OSAWalkthrough](https://github.com/niospinamev2/SurugaSeikiHex/wiki/OSAWalkthrough)  
     * [Automap](Automap)
         * [checkPositionsAutomap](https://github.com/niospinamev2/SurugaSeikiHex/wiki/checkPositionsAutomap)
+        * [moveAutomapOPM](https://github.com/niospinamev2/SurugaSeikiHex/wiki/moveAutomapOPM)
+        * [moveAutomapOPM_OSA](https://github.com/niospinamev2/SurugaSeikiHex/wiki/moveAutomapOPM_OSA)

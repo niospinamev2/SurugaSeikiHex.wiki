@@ -5,3 +5,9 @@
 The library provides a high-level interface to communicate with the motion controller, operate individual axes, execute alignment routines, acquire scan profiles, and interact with the integrated optical power meter.
 
 The core implementation resides in the `pic_upv.suruga` package, while the `tests`, `testWrapper`, and `routines` directories contain practical examples intended for operation with real hardware.
+
+## Table of contents
+
+* [**Routines**](https://github.com/niospinamev2/SurugaSeikiHex/wiki/Routines)
+    * [RasterScan](https://github.com/niospinamev2/SurugaSeikiHex/wiki/RasterScan)
+    * [OSAWalkthrough](https://github.com/niospinamev2/SurugaSeikiHex/wiki/OSAWalkthrough)  

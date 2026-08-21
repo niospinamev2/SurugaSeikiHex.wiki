@@ -2,9 +2,15 @@
 
 Automatically iterates through the measurements defined by AutoMapper, positions the fibers at the input and output waveguides, performs alignment on both arms, and measures the average optical power using the optical power meter (OPM).
 
-Source code: `rutinas/moveAutomapOPM.py`.
-
 Source code: [moveAutomapOPM.py](https://github.com/niospinamev2/SurugaSeikiHex/blob/main/rutinas/moveAutomapOPM.py). 
+
+<figure>  
+    <center> 
+        <img src="./Images/Routines/Automap/moveAutomapOPM-Setup.png" style="width:100%"> 
+        <figcaption style="text-align: justify;"> 
+        <i> <b> Fig. 1. </b> Experimental setup for automated optical power measurements. The SLD source provides the optical signal to the device under test (DUT), while the Suruga Seiki stages control the position of the DUT during the measurement. The optical output is directed to the optical power meter (OPM), which measures the transmitted optical power. The OPM and Suruga Seiki controller are connected to the PC, enabling automated stage control and optical power acquisition. </i> </figcaption> 
+    </center> 
+</figure>
 
 ## Workflow
 

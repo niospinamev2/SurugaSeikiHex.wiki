@@ -4,6 +4,14 @@ Characterizes the devices defined by AutoMapper by combining Suruga platform mov
 
 Source code: [moveAutomapOPM_OSA.py](https://github.com/niospinamev2/SurugaSeikiHex/blob/main/rutinas/moveAutomapOPM_OSA.py).
 
+<figure>  
+    <center> 
+        <img src="./Images/Routines/Automap/moveAutomapOPM_OSA-Setup.png" style="width:100%"> 
+        <figcaption style="text-align: justify;"> 
+        <i> <b> Fig. 1. </b> Experimental setup for automated optical measurements. The SLD source provides the optical signal to the DUT through a fiber optic coupler, while 90% of the signal is directed to the DUT and 10% is monitored by the OPM. The Suruga Seiki stages position the DUT, and the OSA and OPM acquire the optical response. The measurement instruments and motion controller are controlled from the PC through the Ethernet network and DA1100 interface. </i> </figcaption> 
+    </center> 
+</figure>
+
 ## Workflow
 
 1. Loads the chip layout and measurement plan from Excel.

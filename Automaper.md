@@ -49,7 +49,34 @@ The Excel workbook is used as the external source for the chip topology. AUTOMAP
 | `Metadata` | What is the context of this measurement? |
 | `Devices` | What devices are available for measurement? |
 | `Ports`            | Defines the ports associated with each device, including position, direction, and coupling type. |
-| `MeasurementPaths` | Defines the input-to-output measurement paths to be considered.                                  |
+| `MeasurementPaths` | Defines the input-to-output measurement paths to be considered. |   
+
+### Metadata worksheet  
+
+The `Metadata` worksheet is intended to provide **traceability and documentation** for the measurement configuration. It allows a workbook to retain contextual information about the chip without mixing descriptive information with the operational data used to generate the measurement plan.
+
+Parameters included are:
+
+| Parameter  | Description |
+| --- | --- |
+| `Project`  | Identifies the project or measurement routine associated with the workbook. |
+| `Wafer`    | Identifies the wafer from which the chip originates. |
+| `Reticle`  | Identifies the reticle associated with the chip. |
+| `Chip`     | Identifies the specific chip being characterized. |
+| `Operator` | Identifies the person responsible for the measurement or configuration. |
+| `Date`     | Records the date associated with the measurement or chip characterization. |
+| `Notes`    | Provides additional information or comments relevant to the measurement routine. |
+
+as presented in the following image.
+
+<figure> 
+    <center>
+        <img src="./Images/Routines/Automap/AutomaperMetadata.png" style="width:100%">
+        <figcaption style="text-align: justify;">
+        <i> <b> Fig. 1. </b> Example of the <code>Metadata</code> worksheet. The table stores general project information using a parameter-value structure, including the project name, wafer, reticle, chip identifier, operator, date, and additional notes.</i>
+        </figcaption>
+    </center>
+</figure>
 
 ### Devices worksheet
 
@@ -61,7 +88,7 @@ The worksheet contains four main columns: `Device`, `Type`, `Description`, and `
     <center>
         <img src="./Images/Routines/Automap/AutomaperDevices.png" style="width:100%">
         <figcaption style="text-align: justify;">
-        <i> <b> Fig. 1. </b> Example of the <code>Devices</code> worksheet used by AUTOMAPER. Each row represents a photonic device and contains its unique identifier, device type, optional description, and measurement-enable status. The <code>Device</code> identifier is used to associate the device with its corresponding ports and measurement paths, while the <code>Measure</code> field determines whether the device is included in the current measurement routine.</i>
+        <i> <b> Fig. 2. </b> Example of the <code>Devices</code> worksheet used by AUTOMAPER. Each row represents a photonic device and contains its unique identifier, device type, optional description, and measurement-enable status. The <code>Device</code> identifier is used to associate the device with its corresponding ports and measurement paths, while the <code>Measure</code> field determines whether the device is included in the current measurement routine.</i>
         </figcaption>
     </center>
 </figure>
@@ -81,3 +108,45 @@ The `Description` column provides an **optional human-readable description** of 
 #### `Measure`
 
 The `Measure` column determines whether the device is **enabled for the current measurement routine**. When a device is disabled, all measurement paths associated with that device are excluded from the generated measurement plan. This allows the user to remove an entire device from the current characterization routine without modifying its individual measurement paths.
+
+### Ports worksheet
+
+The Ports worksheet defines the optical ports associated with each device and provides the physical information required to locate and characterize them. Each row represents a single port and establishes its relationship with a device through the Device identifier.
+
+In addition to identifying the port, the worksheet specifies its direction, physical coordinates, and coupling configuration. This information is subsequently used by AUTOMAPER to construct the internal chip representation and to resolve the coordinates associated with each measurement path.
+
+<figure> 
+    <center>
+        <img src="./Images/Routines/Automap/AutomaperPorts.png" style="width:100%">
+        <figcaption style="text-align: justify;">
+        <i> <b> Fig. 1. </b> Example of the <code>Ports</code> worksheet. Each row defines an optical port associated with a specific device, including its identifier, input/output direction, physical coordinates, and coupling configuration. The port coordinates are expressed in micrometers and are referenced to the defined chip coordinate system. </i>
+        </figcaption>
+    </center>
+</figure>
+
+| Column      | Description  |
+| --- | --- |
+| `Device`    | Identifier of the device to which the port belongs. It must match an identifier defined in the `Devices` worksheet. |
+| `Port`      | Unique identifier of the port within the corresponding device. |
+| `Direction` | Defines whether the port is an optical input (`IN`) or output (`OUT`). |
+| `X (um)`    | X-coordinate of the port position, expressed in micrometers. |
+| `Y (um)`    | Y-coordinate of the port position, expressed in micrometers. |
+| `Z (um)`    | Z-coordinate of the port position, expressed in micrometers. |
+| `Coupling`  | Specifies the coupling configuration associated with the port. |
+| `Comments`  | Optional field for additional information about the port. |
+
+All port coordinates must be defined relative to a common anchor point. The anchor point must correspond to an optical structure that can be reliably measured by the Suruga positioning system and that can be used as a reproducible reference position. This reference is essential for maintaining a consistent coordinate system during the measurement process.
+
+### MeasurementPaths worksheet
+
+
+The `MeasurementPaths` worksheet defines the available input-to-output combinations for the devices present on the chip. AUTOMAPER automatically generates this worksheet by identifying the input and output ports of each device and generating all possible input-to-output paths. The user can then review the generated paths and enable or disable individual measurements according to the requirements of the measurement routine.
+
+<figure> 
+    <center>
+        <img src="./Images/Routines/Automap/AutomaperMeasurementPlan.png" style="width:100%">
+        <figcaption style="text-align: justify;">
+        <i> <b> Fig. 1. </b> Example of the <code>MeasurementPaths</code> worksheet. Each row defines an input-to-output measurement path for a specific device. The <code>Enabled</code> field allows individual paths to be included or excluded from the measurement routine, while the <code>Status</code> field records the current state of the measurement.</i>
+        </figcaption>
+    </center>
+</figure>

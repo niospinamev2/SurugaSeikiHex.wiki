@@ -50,3 +50,34 @@ The Excel workbook is used as the external source for the chip topology. AUTOMAP
 | `Devices` | What devices are available for measurement? |
 | `Ports`            | Defines the ports associated with each device, including position, direction, and coupling type. |
 | `MeasurementPaths` | Defines the input-to-output measurement paths to be considered.                                  |
+
+### Devices worksheet
+
+The `Devices` worksheet defines the **photonic devices available for characterization**. Each row represents a device present on the chip and provides the information required to identify it, classify its type, document its purpose, and determine whether it should be included in the current measurement routine.
+
+The worksheet contains four main columns: `Device`, `Type`, `Description`, and `Measure`. Their purpose is described below.
+
+<figure> 
+    <center>
+        <img src="./Images/Routines/Automap/AutomaperDevices.png" style="width:100%">
+        <figcaption style="text-align: justify;">
+        <i> <b> Fig. 1. </b> Example of the <code>Devices</code> worksheet used by AUTOMAPER. Each row represents a photonic device and contains its unique identifier, device type, optional description, and measurement-enable status. The <code>Device</code> identifier is used to associate the device with its corresponding ports and measurement paths, while the <code>Measure</code> field determines whether the device is included in the current measurement routine.</i>
+        </figcaption>
+    </center>
+</figure>
+
+#### `Device`
+
+The `Device` column contains the **unique identifier assigned to each device**. This identifier is used throughout the workbook to establish the relationship between a device and its corresponding ports and measurement paths. The identifier should therefore remain consistent across all worksheets.
+
+#### `Type`
+
+This column specifies the `Type` of the photonic device. This can be used for device-specific filtering, reporting, or future measurement and analysis routines.
+
+#### `Description`
+
+The `Description` column provides an **optional human-readable description** of the device. This field is intended primarily for documentation and traceability. It allows the user to provide additional context without affecting the identification or measurement configuration of the device.
+
+#### `Measure`
+
+The `Measure` column determines whether the device is **enabled for the current measurement routine**. When a device is disabled, all measurement paths associated with that device are excluded from the generated measurement plan. This allows the user to remove an entire device from the current characterization routine without modifying its individual measurement paths.

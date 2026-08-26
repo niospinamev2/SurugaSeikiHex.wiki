@@ -1,5 +1,7 @@
 # Automaper
 
+Source code: [automaper.py](https://github.com/niospinamev2/SurugaSeikiHex/blob/main/rutinas/automaper.py).
+
 `automaper.py` provides a set of utilities for loading, interpreting, visualizing, and managing photonic chip layouts described through an Excel-based chip map.
 
 The module acts as an intermediate layer between the **logical description of a photonic chip** and the **measurement software responsible for its physical characterization**. Instead of hardcoding device coordinates, port locations, or measurement combinations in Python, the chip structure is defined externally in an Excel workbook. AUTOMAPER parses this information and converts it into structured Python data models that can be used by the positioning and measurement routines.
@@ -119,7 +121,7 @@ In addition to identifying the port, the worksheet specifies its direction, phys
     <center>
         <img src="./Images/Routines/Automap/AutomaperPorts.png" style="width:100%">
         <figcaption style="text-align: justify;">
-        <i> <b> Fig. 1. </b> Example of the <code>Ports</code> worksheet. Each row defines an optical port associated with a specific device, including its identifier, input/output direction, physical coordinates, and coupling configuration. The port coordinates are expressed in micrometers and are referenced to the defined chip coordinate system. </i>
+        <i> <b> Fig. 3. </b> Example of the <code>Ports</code> worksheet. Each row defines an optical port associated with a specific device, including its identifier, input/output direction, physical coordinates, and coupling configuration. The port coordinates are expressed in micrometers and are referenced to the defined chip coordinate system. </i>
         </figcaption>
     </center>
 </figure>
@@ -146,7 +148,58 @@ The `MeasurementPaths` worksheet defines the available input-to-output combinati
     <center>
         <img src="./Images/Routines/Automap/AutomaperMeasurementPlan.png" style="width:100%">
         <figcaption style="text-align: justify;">
-        <i> <b> Fig. 1. </b> Example of the <code>MeasurementPaths</code> worksheet. Each row defines an input-to-output measurement path for a specific device. The <code>Enabled</code> field allows individual paths to be included or excluded from the measurement routine, while the <code>Status</code> field records the current state of the measurement.</i>
+        <i> <b> Fig. 4. </b> Example of the <code>MeasurementPaths</code> worksheet. Each row defines an input-to-output measurement path for a specific device. The <code>Enabled</code> field allows individual paths to be included or excluded from the measurement routine, while the <code>Status</code> field records the current state of the measurement.</i>
+        </figcaption>
+    </center>
+</figure>
+
+## Internal Data Model
+
+The first transformation performed by AUTOMAPER converts the tabular Excel representation into a hierarchical Python dictionary.
+
+For example:
+
+```python
+chip = {
+    "MMI_01": {
+        "type": "MMI",
+        "measure": True,
+        "ports": {
+            "IN1": {
+                "x": 10.0,
+                "y": 50.0,
+                "direction": "IN",
+                "coupling": "TE"
+            },
+            "OUT1": {
+                "x": 200.0,
+                "y": 50.0,
+                "direction": "OUT",
+                "coupling": "TE"
+            }
+        }
+    }
+}
+```
+
+This representation establishes a hierarchical relationship:
+
+```text
+Chip
+ └── Device
+      ├── Type
+      ├── Measure
+      └── Ports
+           ├── Position
+           ├── Direction
+           └── Coupling
+```
+
+<figure> 
+    <center>
+        <img src="./Images/Routines/Automap/AutomaperLoadchipFlowchart.png" style="width:100%">
+        <figcaption style="text-align: justify;">
+        <i> <b> Fig. 5. </b> Flowchart of the <code>load_chip()</code> function. The routine loads the chip definition from the Excel workbook by reading the mandatory <code>Metadata</code>, <code>Devices</code>, and <code>Ports</code> worksheets and constructing the chip object. It then checks whether a <code>MeasurementPaths</code> worksheet is available. If the worksheet is not found, AUTOMAPER automatically generates it, saves the updated workbook, and raises a <code>MeasurementPlanGenerated</code> exception to stop execution and allow the user to review and enable the required measurement paths. If the worksheet already exists, the measurement paths are loaded and converted into measurement-path objects, after which the measurement plan is created using the chip, selected paths, and coupling configuration. The function finally returns the chip, measurement paths, and measurement plan.</i>
         </figcaption>
     </center>
 </figure>

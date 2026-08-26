@@ -195,6 +195,23 @@ Chip
            └── Coupling
 ```
 
+## Functions
+
+### `load_chip()`
+
+```python
+load_chip(excel_file, coupling=None)
+
+```
+`load_chip()` is the main entry point of the AUTOMAPER module. It loads the photonic chip definition from an Excel workbook, constructs the internal chip representation, loads the configured measurement paths, and generates the final measurement plan.
+
+#### Parameters
+
+| Parameter |Type | Description |
+| --- | --- | --- |
+| `excel_file` | `str` / path-like | Path to the Excel workbook containing the chip definition. |
+| `coupling`   | `str`, optional   | Optional coupling type used to filter the generated measurement plan. If `None`, no coupling filter is applied. |
+
 <figure> 
     <center>
         <img src="./Images/Routines/Automap/AutomaperLoadchipFlowchart.png" style="width:100%">
@@ -203,3 +220,26 @@ Chip
         </figcaption>
     </center>
 </figure>
+
+#### Returns
+
+The function returns three objects:
+
+```python
+chip, measurement_paths, measurement_plan
+```
+
+| Object | Description |
+| --- | --- |
+| `chip` | Hierarchical representation of the devices and ports defined in the workbook. |
+| `measurement_paths` | List of measurement paths read from the `MeasurementPaths` worksheet. |
+| `measurement_plan`  | - |
+
+
+### `create_measurement_plan()`
+
+```python
+create_measurement_plan(chip, measurement_paths, coupling=None)
+```
+
+`create_measurement_plan()` generates the final measurement plan from the internal chip representation and the configured measurement paths.

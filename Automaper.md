@@ -153,100 +153,8 @@ The `MeasurementPaths` worksheet defines the available input-to-output combinati
     </center>
 </figure>
 
-## Internal Data Model
-
-The first transformation performed by AUTOMAPER converts the tabular Excel representation into a hierarchical Python dictionary.
-
-For example:
-
-```python
-chip = {
-    "MMI_01": {
-        "type": "MMI",
-        "measure": True,
-        "ports": {
-            "IN1": {
-                "x": 10.0,
-                "y": 50.0,
-                "direction": "IN",
-                "coupling": "TE"
-            },
-            "OUT1": {
-                "x": 200.0,
-                "y": 50.0,
-                "direction": "OUT",
-                "coupling": "TE"
-            }
-        }
-    }
-}
-```
-
-This representation establishes a hierarchical relationship:
-
-```text
-Chip
- └── Device
-      ├── Type
-      ├── Measure
-      └── Ports
-           ├── Position
-           ├── Direction
-           └── Coupling
-```
 
 ## Functions
-
-
-<!-- =========================== -->
-<!-- ==    Primera funcion    == -->
-<!-- =========================== -->
-
-<figure> 
-    <center>
-        <img src="./Images/Routines/Automap/Step 1.png" style="width:100%">
-        <figcaption style="text-align: justify;">
-        <i> <b> Fig. 5. </b> Pendiente.</i>
-        </figcaption>
-    </center>
-</figure>
-
-### `_build_chip()`
-
- First, an internal representation of the photonic chip must be created. The `build_chip()` function is responsible for constructing this representation by interpreting the information provided in the worksheets devices and ports provided by the Excel file, this determine the devices that are available on the chip and how their ports are defined.
-
-#### **Parameters**
-
-| Parameter    | Type               | Description                                                                    |
-| ------------ | ------------------ | ------------------------------------------------------------------------------ |
-| `devices_df` | `pandas.DataFrame` | DataFrame containing the device definitions read from the `Devices` worksheet. |
-| `ports_df`   | `pandas.DataFrame` | DataFrame containing the port definitions read from the `Ports` worksheet.     |
-
-#### **Returns**
-
-| Return | Type | Description |
-| --- | --- | --- |
-| `chip` | `dict` | Hierarchical representation of the `devices` and `ports` defined in the workbook. |
-
-
-The function returns a hierarchical chip representation with the following structure:
-
-```python
-{
-    "device_name": {
-        "type": ...,
-        "measure": ...,
-        "ports": {
-            "port_name": {
-                "x": ...,
-                "y": ...,
-                "direction": ...,
-                "coupling": ...
-            }
-        }
-    }
-}
-```
 
 ### `load_chip()`
 
@@ -254,7 +162,8 @@ The function returns a hierarchical chip representation with the following struc
 load_chip(excel_file, coupling=None)
 
 ```
-`load_chip()` is the main entry point of the AUTOMAPER module. It loads the photonic chip definition from an Excel workbook, constructs the internal chip representation, loads the configured measurement paths, and generates the final measurement plan.
+`load_chip()` is the main entry point of the AUTOMAPER module. It loads the photonic chip definition from an Excel workbook, constructs the internal chip representation `_build_chip_()`, loads the configured measurement paths `_build_measurement_paths()`, and generates the final measurement plan `create_measurement_plan()`
+.
 
 #### Parameters
 
@@ -280,11 +189,84 @@ The function returns three objects:
 chip, measurement_paths, measurement_plan
 ```
 
-| Object | Description |
-| --- | --- |
-| `chip` | Hierarchical representation of the devices and ports defined in the workbook. |
-| `measurement_paths` | List of measurement paths read from the `MeasurementPaths` worksheet. |
-| `measurement_plan`  | - |
+| Return | Type | Description |
+| --- | --- | --- |
+| `chip` | `dict` | Hierarchical data structure containing the devices and their associated ports. |
+| `measurement_paths` | `list[dict]` | List of dictionaries representing the configured input-to-output measurement paths. |
+| `measurement_plan`  | `list[dict]` | List of dictionaries containing the resolved measurements, including the physical coordinates of the input and output ports. |
+
+
+<!-- ================================= -->
+### Step 1 Build the chip representation
+<!-- ================================= -->
+
+The first step is to define the **structure of the chip**. At this stage, AUTOMAPER identifies which devices are present on the chip, which devices are enabled for measurement, and which optical ports belong to each device. This information is obtained from the `Devices` and `Ports` worksheets and processed by the `_build_chip()` function. The resulting `chip` object provides a general representation of the chip:
+
+
+#### `_build_chip()`
+
+ First, an internal representation of the photonic chip must be created. The `build_chip()` function is responsible for constructing this representation by interpreting the information provided in the worksheets devices and ports provided by the Excel file, this determine the devices that are available on the chip and how their ports are defined.
+
+##### **Parameters**
+
+| Parameter    | Type               | Description                                                                    |
+| ------------ | ------------------ | ------------------------------------------------------------------------------ |
+| `devices_df` | `pandas.DataFrame` | DataFrame containing the device definitions read from the `Devices` worksheet. |
+| `ports_df`   | `pandas.DataFrame` | DataFrame containing the port definitions read from the `Ports` worksheet.     |
+
+##### **Returns**
+
+| Return | Type | Description |
+| --- | --- | --- |
+| `chip` | `dict` | Hierarchical representation of the `devices` and `ports` defined in the workbook. |
+
+
+The function returns a hierarchical chip representation with the following structure:
+
+```python
+{
+    "device_name": {
+        "type": ...,
+        "measure": ...,
+        "ports": {
+            "port_name": {
+                "x": ...,
+                "y": ...,
+                "direction": ...,
+                "coupling": ...
+            }
+        }
+    }
+}
+```
+<!-- ================================= -->
+### Step 2 Define and select measurement paths
+<!-- ================================= -->
+
+The second step determines the available and selected measurement paths for the devices defined in the chip representation. The `MeasurementPaths` worksheet contains the input-to-output paths associated with each device. 
+
+When the `MeasurementPaths` worksheet does not exist, AUTOMAPER automatically generates all possible input-to-output combinations using the IN and OUT ports defined in the Ports worksheet.
+
+
+
+
+
+
+
+
+<!-- =========================== -->
+<!-- ==    Primera funcion    == -->
+<!-- =========================== -->
+
+<figure> 
+    <center>
+        <img src="./Images/Routines/Automap/Step 1.png" style="width:100%">
+        <figcaption style="text-align: justify;">
+        <i> <b> Fig. 5. </b> Pendiente.</i>
+        </figcaption>
+    </center>
+</figure>
+
 
 
 ### `create_measurement_plan()`

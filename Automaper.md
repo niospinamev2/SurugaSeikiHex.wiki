@@ -26,9 +26,7 @@ The main purpose of `automaper.py` is therefore **measurement-plan generation an
 
 ## Building blocks
 
-`automaper.py` can be divided into three functional blocks:
-
-The module can be conceptually divided into three functional layers:
+Automaper can be divided into three functional blocks:
 
 1. **Chip representation** — loads the device and port definitions from the Excel workbook and converts them into the internal `chip` data structure.
 2. **Measurement-path management** — defines the possible input-to-output connections and allows the user to enable or disable individual measurement paths through the `MeasurementPaths` worksheet.

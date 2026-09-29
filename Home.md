@@ -17,5 +17,5 @@ The core implementation resides in the `pic_upv.suruga` package, while the `test
         * [moveAutomapOPM](https://github.com/niospinamev2/SurugaSeikiHex/wiki/moveAutomapOPM)
         * [moveAutomapOPM_OSA](https://github.com/niospinamev2/SurugaSeikiHex/wiki/moveAutomapOPM_OSA)
     * [Vertical coupling](Verticalcoupling)
-        * [moveOSAVertical](https://github.com/niospinamev2/SurugaSeikiHex/wiki/moveOSAVertical)  
+        * [moveOPMVertical](https://github.com/niospinamev2/SurugaSeikiHex/wiki/moveOPMVertical)  
         * [testVerticalAlignment](https://github.com/niospinamev2/SurugaSeikiHex/wiki/testVerticalAlignment)   

@@ -1,4 +1,4 @@
-# moveOSAVertical
+# moveOPMVertical
 
 ## Output CSV
 
@@ -35,3 +35,35 @@ power = df[df["Waveguide"] == "WG0"]["Power_dBm"]
 ```
 
 Once a complete repetition has finished, the routine returns both arms to the `WG0` origin using `move_xy_safe()`. This ensures that the system is returned to a known reference position before starting the next repetition.
+
+<figure> 
+    <center>
+        <img src="./Images/Routines/VerticalCoupling/moveOPMVertical/WG0.png" style="width:100%">
+        <figcaption style="text-align: justify;">
+        <i> <b> Fig. 1. </b> Pending. </i> </figcaption>
+    </center>
+</figure>
+
+<figure> 
+    <center>
+        <img src="./Images/Routines/VerticalCoupling/moveOPMVertical/WG1.png" style="width:100%">
+        <figcaption style="text-align: justify;">
+        <i> <b> Fig. 1. </b> Pending. </i> </figcaption>
+    </center>
+</figure>
+
+<figure> 
+    <center>
+        <img src="./Images/Routines/VerticalCoupling/moveOPMVertical/WG2.png" style="width:100%">
+        <figcaption style="text-align: justify;">
+        <i> <b> Fig. 1. </b> Pending. </i> </figcaption>
+    </center>
+</figure>
+
+<figure> 
+    <center>
+        <img src="./Images/Routines/VerticalCoupling/moveOPMVertical/WG3.png" style="width:100%">
+        <figcaption style="text-align: justify;">
+        <i> <b> Fig. 1. </b> Pending. </i> </figcaption>
+    </center>
+</figure>
